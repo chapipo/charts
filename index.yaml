@@ -118,6 +118,20 @@ entries:
   release-argus:
   - apiVersion: v2
     appVersion: 0.39.0
+    created: "2026-12-06T20:44:24.475615083Z"
+    description: A Helm chart for Argus, a tool to monitor and act on new software
+      releases
+    digest: e8a93ebc24f9afc444a1b9cce446ffc749a5a9582c198e7a6dc46c3b5d7ebd5a
+    home: https://release-argus.io
+    name: release-argus
+    sources:
+    - https://github.com/release-argus/Argus
+    type: application
+    urls:
+    - https://github.com/chapipo/charts/releases/download/release-argus-0.3.0/release-argus-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v2
+    appVersion: 0.39.0
     created: "2026-11-15T18:50:26.90457352Z"
     description: A Helm chart for Argus, a tool to monitor and act on new software
       releases
@@ -230,4 +244,4 @@ entries:
     urls:
     - https://github.com/chapipo/charts/releases/download/soularr-0.1.0/soularr-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-15T18:50:26.904604028Z"
+generated: "2026-12-06T20:44:24.475647214Z"

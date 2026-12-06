@@ -73,6 +73,11 @@ the container port, the probes and the Service all use `service.port`.
 | `storage.annotations` | PVC annotations | `{}` |
 | `ingress.enabled` | Create an Ingress | `false` |
 | `httpRoute.enabled` | Create a Gateway API HTTPRoute | `false` |
+| `metrics.serviceMonitor.enabled` | Create a prometheus-operator ServiceMonitor | `false` |
+| `metrics.serviceMonitor.labels` | Extra labels (to match the Prometheus selector) | `{}` |
+| `metrics.serviceMonitor.path` | Metrics path | `/metrics` |
+| `metrics.serviceMonitor.interval` | Scrape interval | `1m` |
+| `metrics.serviceMonitor.authorization` / `.basicAuth` | Scrape credentials (from Secrets) | `{}` |
 | `sidecars` | Extra containers in the Argus pod (templated with `tpl`) | `[]` |
 | `resources`, `nodeSelector`, `tolerations`, `affinity` | Usual pod settings | `{}` / `[]` |
 
@@ -115,6 +120,41 @@ httpRoute:
 
 Argus has optional basic auth (`settings.web.basic_auth` in the config). Enable it, or put an
 authentication layer in front, before exposing the web UI outside your network.
+
+## Metrics
+
+Argus serves [Prometheus metrics](https://release-argus.io/docs/monitor/prometheus/) on `/metrics`,
+on the web UI port. Nothing needs to be enabled in Argus. Metrics include
+`latest_version_is_deployed`, `updates_current`, `service_count_current`,
+`latest_version_query_result_last` and the `*_result_total` counters for notify, webhook and command.
+
+With the prometheus-operator CRDs installed, the chart can create a ServiceMonitor:
+
+```yaml
+metrics:
+  serviceMonitor:
+    enabled: true
+    labels:
+      release: kube-prometheus-stack   # must match your Prometheus serviceMonitorSelector
+    interval: 1m
+```
+
+- If you set `settings.web.route_prefix`, set `metrics.serviceMonitor.path` to `<route_prefix>/metrics`.
+- If `settings.auth` is enabled, `/metrics` needs an API token with the `metric:read` permission.
+  Put the token in a Secret and reference it:
+
+  ```yaml
+  metrics:
+    serviceMonitor:
+      authorization:
+        type: Bearer
+        credentials:
+          name: argus-metrics
+          key: token
+  ```
+
+- If you use `settings.web.basic_auth`, set `metrics.serviceMonitor.basicAuth` (`username` and
+  `password`, each a Secret key reference).
 
 ## Sidecars
 

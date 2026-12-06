@@ -66,6 +66,40 @@ service:
   type: ClusterIP
   port: 8080
 
+## Prometheus metrics. Argus always serves them on /metrics, on the web UI port.
+## See https://release-argus.io/docs/monitor/prometheus/
+metrics:
+  serviceMonitor:
+    # Requires the prometheus-operator CRDs (monitoring.coreos.com/v1)
+    enabled: false
+    # Namespace of the ServiceMonitor (empty = release namespace)
+    namespace: ""
+    # Extra labels, e.g. to match the Prometheus serviceMonitorSelector:
+    #   release: kube-prometheus-stack
+    labels: {}
+    annotations: {}
+    # Use "<route_prefix>/metrics" if settings.web.route_prefix is set
+    path: /metrics
+    interval: 1m
+    scrapeTimeout: ""
+    scheme: http
+    tlsConfig: {}
+    # With settings.auth enabled: an API token that has the metric:read permission
+    #   authorization:
+    #     type: Bearer
+    #     credentials:
+    #       name: argus-metrics
+    #       key: token
+    authorization: {}
+    # With settings.web.basic_auth:
+    #   basicAuth:
+    #     username: {name: argus-metrics, key: username}
+    #     password: {name: argus-metrics, key: password}
+    basicAuth: {}
+    relabelings: []
+    metricRelabelings: []
+    honorLabels: false
+
 ingress:
   enabled: false
   className: ""
